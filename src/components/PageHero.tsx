@@ -1,7 +1,22 @@
-import Link from "next/link";
-import { ReactNode } from "react";
+import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
 
 type CTA = { href: string; label: string };
+
+function CtaLink({ cta, variant }: { cta: CTA; variant: 'primary' | 'secondary' }) {
+  if (cta.href.startsWith('#')) {
+    return (
+      <a href={cta.href} className={variant === 'primary' ? 'btn-primary' : 'btn-secondary text-white'}>
+        {cta.label}
+      </a>
+    );
+  }
+  return (
+    <Link to={cta.href} className={variant === 'primary' ? 'btn-primary' : 'btn-secondary text-white'}>
+      {cta.label}
+    </Link>
+  );
+}
 
 export default function PageHero({
   eyebrow,
@@ -26,7 +41,7 @@ export default function PageHero({
         className="pointer-events-none absolute inset-0 opacity-40"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 15% 20%, rgba(34,197,94,0.35), transparent 45%), radial-gradient(circle at 85% 0%, rgba(34,197,94,0.2), transparent 40%)",
+            'radial-gradient(circle at 15% 20%, rgba(34,197,94,0.35), transparent 45%), radial-gradient(circle at 85% 0%, rgba(34,197,94,0.2), transparent 40%)',
         }}
       />
       <div className="container-page relative py-20 md:py-28">
@@ -39,16 +54,8 @@ export default function PageHero({
         )}
         {(primaryCta || secondaryCta) && (
           <div className="mt-9 flex flex-wrap gap-4">
-            {primaryCta && (
-              <Link href={primaryCta.href} className="btn-primary">
-                {primaryCta.label}
-              </Link>
-            )}
-            {secondaryCta && (
-              <Link href={secondaryCta.href} className="btn-secondary text-white">
-                {secondaryCta.label}
-              </Link>
-            )}
+            {primaryCta && <CtaLink cta={primaryCta} variant="primary" />}
+            {secondaryCta && <CtaLink cta={secondaryCta} variant="secondary" />}
           </div>
         )}
         {note && <p className="mt-5 text-sm text-white/50">{note}</p>}

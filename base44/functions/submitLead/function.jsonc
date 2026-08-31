@@ -1,0 +1,6 @@
+// Backend function configuration.
+// Docs: https://docs.base44.com/developers/backend/resources/backend-functions/overview
+{
+  "name": "submitLead",
+  "entry": "entry.ts"
+}

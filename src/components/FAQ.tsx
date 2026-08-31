@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import { useState } from 'react';
 
 export type FAQItem = { q: string; a: string };
 
@@ -20,7 +18,7 @@ export default function FAQ({ items }: { items: FAQItem[] }) {
               <span className="font-semibold text-navy">{item.q}</span>
               <span
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/10 text-lg text-navy transition-transform ${
-                  isOpen ? "rotate-45" : ""
+                  isOpen ? 'rotate-45' : ''
                 }`}
               >
                 +

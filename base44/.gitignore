@@ -1,0 +1,9 @@
+# Base44 app configuration — created by `base44 link` / `base44 create`.
+# Do not commit: it is unique to your Base44 account and app.
+# Example:
+# {
+#   "id": "your-app-id"
+# }
+
+# Generated type definitions (run `base44 types generate`).
+.types/

@@ -1,15 +1,15 @@
-"use client";
-
-import { FormEvent, useState } from "react";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { submitLead } from '../lib/base44Client';
 
 const GOALS = [
-  "Improve my credit score",
-  "Qualify for a mortgage",
-  "Qualify for an auto loan",
-  "Obtain business funding",
-  "Remove negative items",
-  "Rebuild after financial hardship",
-  "Other",
+  'Improve my credit score',
+  'Qualify for a mortgage',
+  'Qualify for an auto loan',
+  'Obtain business funding',
+  'Remove negative items',
+  'Rebuild after financial hardship',
+  'Other',
 ];
 
 export default function IntakeForm() {
@@ -17,6 +17,7 @@ export default function IntakeForm() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedGoals, setSelectedGoals] = useState<string[]>([]);
+  const [demo, setDemo] = useState(false);
 
   function toggleGoal(goal: string) {
     setSelectedGoals((prev) => (prev.includes(goal) ? prev.filter((g) => g !== goal) : [...prev, goal]));
@@ -30,21 +31,16 @@ export default function IntakeForm() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, goals: selectedGoals, variant: "intake" }),
-      });
-      if (!res.ok) throw new Error("Request failed");
+    const result = await submitLead({ ...data, goals: selectedGoals, variant: 'intake' });
+    if (result.ok) {
       setSubmitted(true);
+      setDemo(Boolean(result.demo));
       form.reset();
       setSelectedGoals([]);
-    } catch {
-      setError("Something went wrong sending your info. Please try again, or contact us directly.");
-    } finally {
-      setSubmitting(false);
+    } else {
+      setError('Something went wrong sending your info. Please try again, or contact us directly.');
     }
+    setSubmitting(false);
   }
 
   if (submitted) {
@@ -56,12 +52,21 @@ export default function IntakeForm() {
           never ask for your Social Security number, bank login, or card details by email or text — only
           through our encrypted client portal once your account is set up.
         </p>
+        {demo && (
+          <p className="mt-3 text-xs text-slate-500">
+            Demo mode: your intake was not sent anywhere. Link this project to a Base44 app with{' '}
+            <code>base44 login</code> + <code>base44 deploy</code> to start capturing real leads.
+          </p>
+        )}
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 rounded-3xl border border-black/5 bg-white p-6 shadow-sm shadow-black/5 md:p-10">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-8 rounded-3xl border border-black/5 bg-white p-6 shadow-sm shadow-black/5 md:p-10"
+    >
       <div>
         <h3 className="text-lg font-bold text-navy">About you</h3>
         <p className="text-sm text-slate-500">How we&apos;ll address you and stay in touch.</p>
@@ -84,8 +89,8 @@ export default function IntakeForm() {
               onClick={() => toggleGoal(goal)}
               className={`rounded-full border px-4 py-2 text-sm transition ${
                 selectedGoals.includes(goal)
-                  ? "border-green bg-green/10 text-green"
-                  : "border-black/10 text-slate-600 hover:border-green/40"
+                  ? 'border-green bg-green/10 text-green'
+                  : 'border-black/10 text-slate-600 hover:border-green/40'
               }`}
             >
               {goal}
@@ -115,7 +120,7 @@ export default function IntakeForm() {
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">
-        {submitting ? "Submitting..." : "Submit my intake"}
+        {submitting ? 'Submitting...' : 'Submit my intake'}
       </button>
 
       <p className="text-center text-xs text-slate-400">Secure &amp; encrypted · Real human follow-up · No pressure, ever</p>
@@ -126,7 +131,7 @@ export default function IntakeForm() {
 function Field({
   name,
   label,
-  type = "text",
+  type = 'text',
   required,
 }: {
   name: string;

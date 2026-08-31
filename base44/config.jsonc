@@ -1,0 +1,17 @@
+// Base44 Project Configuration
+// Docs: https://docs.base44.com/developers/backend/overview/project-structure
+{
+  "name": "relentless-credit-builder",
+  "description": "Relentless Credit Builder — tri-bureau credit repair and business funding readiness. Marketing site with a Base44 backend for lead capture, deployed with the Base44 CLI.",
+
+  "visibility": "public",
+
+  // Site/hosting configuration for the client application.
+  // "base44 deploy" uploads the built site from outputDirectory to Base44 hosting.
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

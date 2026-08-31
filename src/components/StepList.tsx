@@ -13,7 +13,7 @@ export default function StepList({ steps }: { steps: Step[] }) {
           className="flex flex-col gap-4 rounded-2xl border border-black/5 bg-white p-6 shadow-sm shadow-black/5 sm:flex-row sm:items-start"
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-green/10 text-lg font-bold text-green">
-            {String(index + 1).padStart(2, "0")}
+            {String(index + 1).padStart(2, '0')}
           </div>
           <div>
             <h3 className="text-lg font-semibold text-navy">{step.title}</h3>

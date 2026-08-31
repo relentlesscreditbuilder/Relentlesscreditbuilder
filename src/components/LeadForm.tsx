@@ -1,13 +1,14 @@
-"use client";
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { submitLead } from '../lib/base44Client';
 
-import { FormEvent, useState } from "react";
+const SCORE_RANGES = ['Under 500', '500–549', '550–599', '600–649', '650–699', '700+'];
 
-const SCORE_RANGES = ["Under 500", "500–549", "550–599", "600–649", "650–699", "700+"];
-
-export default function LeadForm({ variant = "consultation" }: { variant?: "consultation" | "contact" }) {
+export default function LeadForm({ variant = 'consultation' }: { variant?: 'consultation' | 'contact' }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [demo, setDemo] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,20 +18,15 @@ export default function LeadForm({ variant = "consultation" }: { variant?: "cons
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, variant }),
-      });
-      if (!res.ok) throw new Error("Request failed");
+    const result = await submitLead({ ...data, variant });
+    if (result.ok) {
       setSubmitted(true);
+      setDemo(Boolean(result.demo));
       form.reset();
-    } catch {
-      setError("Something went wrong sending your info. Please try again, or call/email us directly.");
-    } finally {
-      setSubmitting(false);
+    } else {
+      setError('Something went wrong sending your info. Please try again, or call/email us directly.');
     }
+    setSubmitting(false);
   }
 
   if (submitted) {
@@ -41,12 +37,21 @@ export default function LeadForm({ variant = "consultation" }: { variant?: "cons
           A member of the Relentless team will reach out within 1–2 business days to schedule your free
           15-minute review. No obligation, no credit pull to start.
         </p>
+        {demo && (
+          <p className="mt-3 text-xs text-slate-500">
+            Demo mode: your message was not sent anywhere. Link this project to a Base44 app with{' '}
+            <code>base44 login</code> + <code>base44 deploy</code> to start capturing real leads.
+          </p>
+        )}
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 rounded-3xl border border-black/5 bg-white p-6 shadow-sm shadow-black/5 md:p-10">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-6 rounded-3xl border border-black/5 bg-white p-6 shadow-sm shadow-black/5 md:p-10"
+    >
       <div>
         <h3 className="text-lg font-bold text-navy">About you</h3>
         <p className="text-sm text-slate-500">Just enough to say hello and follow up.</p>
@@ -88,7 +93,7 @@ export default function LeadForm({ variant = "consultation" }: { variant?: "cons
       {error && <p className="text-sm text-red-600">{error}</p>}
 
       <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">
-        {submitting ? "Sending..." : variant === "contact" ? "Send my message" : "Request my free consultation"}
+        {submitting ? 'Sending...' : variant === 'contact' ? 'Send my message' : 'Request my free consultation'}
       </button>
 
       <p className="text-center text-xs text-slate-400">
@@ -101,7 +106,7 @@ export default function LeadForm({ variant = "consultation" }: { variant?: "cons
 function TextField({
   name,
   label,
-  type = "text",
+  type = 'text',
   required,
 }: {
   name: string;

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 
 export default function CTASection({
   title,
@@ -17,11 +17,11 @@ export default function CTASection({
         <h2 className="max-w-2xl text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
         {description && <p className="max-w-xl text-white/70">{description}</p>}
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href={primaryCta.href} className="btn-primary">
+          <Link to={primaryCta.href} className="btn-primary">
             {primaryCta.label}
           </Link>
           {secondaryCta && (
-            <Link href={secondaryCta.href} className="btn-secondary text-white">
+            <Link to={secondaryCta.href} className="btn-secondary text-white">
               {secondaryCta.label}
             </Link>
           )}

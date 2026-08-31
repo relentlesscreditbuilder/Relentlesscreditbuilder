@@ -1,30 +1,29 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from 'react-router-dom';
 
 const columns = [
   {
-    title: "Services",
+    title: 'Services',
     links: [
-      { href: "/credit-repair", label: "Credit Repair" },
-      { href: "/business-funding", label: "Business Funding" },
-      { href: "/the-method", label: "The Relentless Method" },
-      { href: "/credit-impact", label: "Credit Impact Estimator" },
+      { href: '/credit-repair', label: 'Credit Repair' },
+      { href: '/business-funding', label: 'Business Funding' },
+      { href: '/the-method', label: 'The Relentless Method' },
+      { href: '/credit-impact', label: 'Credit Impact Estimator' },
     ],
   },
   {
-    title: "Company",
+    title: 'Company',
     links: [
-      { href: "/about", label: "About" },
-      { href: "/results", label: "Client Results" },
-      { href: "/how-it-works", label: "How It Works" },
-      { href: "/contact", label: "Contact" },
+      { href: '/about', label: 'About' },
+      { href: '/results', label: 'Client Results' },
+      { href: '/how-it-works', label: 'How It Works' },
+      { href: '/contact', label: 'Contact' },
     ],
   },
   {
-    title: "Get Started",
+    title: 'Get Started',
     links: [
-      { href: "/free-consultation", label: "Free Consultation" },
-      { href: "/apply", label: "Client Intake" },
+      { href: '/free-consultation', label: 'Free Consultation' },
+      { href: '/apply', label: 'Client Intake' },
     ],
   },
 ];
@@ -34,8 +33,8 @@ export default function Footer() {
     <footer className="border-t border-white/10 bg-navy text-white/70">
       <div className="container-page grid gap-10 py-14 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" className="flex items-center gap-3">
-            <Image src="/logo.png" alt="Relentless Credit Builder" width={34} height={34} />
+          <Link to="/" className="flex items-center gap-3">
+            <img src="/logo.png" alt="Relentless Credit Builder" width={34} height={34} />
             <span className="text-lg font-bold text-white">Relentless Credit Builder</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
@@ -51,7 +50,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-3">
               {col.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/70 hover:text-green-light">
+                  <Link to={link.href} className="text-sm text-white/70 hover:text-green-light">
                     {link.label}
                   </Link>
                 </li>

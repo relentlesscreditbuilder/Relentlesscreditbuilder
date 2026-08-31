@@ -1,9 +1,7 @@
-"use client";
-
-import { useMemo, useState } from "react";
+import { useMemo, useState } from 'react';
 
 function currency(n: number) {
-  return n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 }
 
 function monthlyPayment(principal: number, aprPercent: number, months: number) {
@@ -13,7 +11,7 @@ function monthlyPayment(principal: number, aprPercent: number, months: number) {
 }
 
 export default function CreditImpactCalculator() {
-  const [mode, setMode] = useState<"auto" | "mortgage">("auto");
+  const [mode, setMode] = useState<'auto' | 'mortgage'>('auto');
   const [price, setPrice] = useState(30000);
   const [down, setDown] = useState(3000);
   const [months, setMonths] = useState(72);
@@ -21,7 +19,7 @@ export default function CreditImpactCalculator() {
   const [lowApr, setLowApr] = useState(7);
 
   const config =
-    mode === "auto"
+    mode === 'auto'
       ? { price, down, months, priceMax: 90000, downMax: 20000 }
       : { price, down, months: months < 120 ? 360 : months, priceMax: 800000, downMax: 200000 };
 
@@ -51,9 +49,9 @@ export default function CreditImpactCalculator() {
         <h3 className="text-xl font-bold text-navy">Adjust the Example</h3>
         <div className="flex rounded-full border border-black/10 p-1 text-sm font-semibold">
           <button
-            className={`rounded-full px-4 py-1.5 ${mode === "auto" ? "bg-navy text-white" : "text-navy/60"}`}
+            className={`rounded-full px-4 py-1.5 ${mode === 'auto' ? 'bg-navy text-white' : 'text-navy/60'}`}
             onClick={() => {
-              setMode("auto");
+              setMode('auto');
               setPrice(30000);
               setDown(3000);
               setMonths(72);
@@ -62,9 +60,9 @@ export default function CreditImpactCalculator() {
             Auto loan
           </button>
           <button
-            className={`rounded-full px-4 py-1.5 ${mode === "mortgage" ? "bg-navy text-white" : "text-navy/60"}`}
+            className={`rounded-full px-4 py-1.5 ${mode === 'mortgage' ? 'bg-navy text-white' : 'text-navy/60'}`}
             onClick={() => {
-              setMode("mortgage");
+              setMode('mortgage');
               setPrice(350000);
               setDown(35000);
               setMonths(360);
@@ -78,9 +76,9 @@ export default function CreditImpactCalculator() {
       <div className="mt-8 grid gap-8 md:grid-cols-2">
         <div className="space-y-6">
           <Field
-            label={mode === "auto" ? "Vehicle Price ($)" : "Home Price ($)"}
+            label={mode === 'auto' ? 'Vehicle Price ($)' : 'Home Price ($)'}
             value={price}
-            min={mode === "auto" ? 5000 : 100000}
+            min={mode === 'auto' ? 5000 : 100000}
             max={config.priceMax}
             step={1000}
             onChange={setPrice}
@@ -93,7 +91,7 @@ export default function CreditImpactCalculator() {
             step={500}
             onChange={setDown}
           />
-          {mode === "auto" && (
+          {mode === 'auto' && (
             <div>
               <label className="text-sm font-semibold text-navy">Loan Term (months)</label>
               <select

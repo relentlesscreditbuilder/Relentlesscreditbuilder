@@ -1,0 +1,60 @@
+// Lead entity — stores every form submission captured by the site
+// (contact form, free-consultation form, and full client intake).
+// Deploy with: base44 entities push   (or: base44 deploy)
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "variant": {
+      "type": "string",
+      "description": "Which form captured the lead: contact, consultation, or intake"
+    },
+    "firstName": {
+      "type": "string",
+      "description": "Lead first name"
+    },
+    "lastName": {
+      "type": "string",
+      "description": "Lead last name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Lead email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Lead phone number"
+    },
+    "scoreRange": {
+      "type": "string",
+      "description": "Self-reported credit score range (consultation/contact forms)"
+    },
+    "goals": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Selected credit goals (intake form)"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional message from the lead"
+    },
+    "city": {
+      "type": "string",
+      "description": "Lead city"
+    },
+    "state": {
+      "type": "string",
+      "description": "Lead state"
+    },
+    "source": {
+      "type": "string",
+      "description": "Referring page the submission came from"
+    },
+    "status": {
+      "type": "string",
+      "default": "new",
+      "description": "Follow-up status, e.g. new, contacted, closed"
+    }
+  },
+  "required": ["firstName", "lastName"]
+}
