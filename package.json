@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite-react-ssg build --dir-style nested",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && vite-react-ssg build --dir-style nested"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.44",
